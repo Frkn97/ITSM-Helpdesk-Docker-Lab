@@ -1,0 +1,45 @@
+services:
+  osticket-db:
+    image: mariadb:10.11
+    container_name: osticket-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: HusmekRoot2026!
+      MYSQL_DATABASE: osticket
+      MYSQL_USER: osticket
+      MYSQL_PASSWORD: HusmekDb2026!
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - itsm-net
+
+  osticket-web:
+    image: devinsolutions/osticket:latest
+    container_name: osticket-web
+    restart: unless-stopped
+    depends_on:
+      - osticket-db
+    ports:
+      - "8080:80"
+    environment:
+      MYSQL_HOST: osticket-db
+      MYSQL_DATABASE: osticket
+      MYSQL_USER: osticket
+      MYSQL_PASSWORD: HusmekDb2026!
+      ADMIN_FIRSTNAME: Ahmet Furkan
+      ADMIN_LASTNAME: Husmek
+      ADMIN_EMAIL: ahmet.husmek@husmek.local
+      ADMIN_USERNAME: afhusmek
+      ADMIN_PASSWORD: HusmekAdmin2026!
+      INSTALL_SECRET: HusmekSecretKey2026
+      SITE_NAME: Husmek Kurumsal IT Helpdesk
+      SITE_URL: http://localhost:8080
+    networks:
+      - itsm-net
+
+volumes:
+  db_data:
+
+networks:
+  itsm-net:
+    driver: bridge
