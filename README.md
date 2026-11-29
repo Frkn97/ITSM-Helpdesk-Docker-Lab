@@ -43,3 +43,12 @@ Kurumsal IT Helpdesk operasyonlarını, SLA (Hizmet Seviyesi Anlaşması) yönet
     git clone https://github.com/Frkn97/ITSM-Helpdesk-Docker-Lab.git
     cd ITSM-Helpdesk-Docker-Lab
     docker compose up -d
+
+---
+
+## 🛡️ Güvenlik ve Yedekleme (Backup & Hardening)
+
+* **Kimlik Bilgisi Yönetimi:** Üretim ortamlarında hassas veritabanı ve yönetici parolaları `.env` dosyası üzerinden izole edilir (örnek şablon: `.env.example`).
+* **Veritabanı Yedekleme (`mysqldump`):** Destek taleplerinin ve SLA kayıtlarının periyodik yedeğini almak için:
+
+      docker exec osticket-db mysqldump -u osticket -pHusmekDb2026! osticket > osticket_backup_$(date +%F).sql
